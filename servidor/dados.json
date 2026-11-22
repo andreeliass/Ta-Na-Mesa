@@ -1,0 +1,81 @@
+{
+  "mesas": [
+    {
+      "numero": 1,
+      "status": "ocupada",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0,
+      "inicio": 1795320537448
+    },
+    {
+      "numero": 2,
+      "status": "ocupada",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0,
+      "inicio": 1795320589658
+    },
+    {
+      "numero": 3,
+      "status": "livre",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0
+    },
+    {
+      "numero": 4,
+      "status": "livre",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0
+    },
+    {
+      "numero": 5,
+      "status": "livre",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0
+    },
+    {
+      "numero": 6,
+      "status": "livre",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0
+    },
+    {
+      "numero": 7,
+      "status": "livre",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0
+    },
+    {
+      "numero": 8,
+      "status": "livre",
+      "tempoConsumo": "—",
+      "pessoas": 0,
+      "totalParcial": 0
+    }
+  ],
+  "comandas": [
+    {
+      "id": 1,
+      "mesaNumero": 1,
+      "pessoas": 2,
+      "status": "aberta",
+      "abertaEm": 1795320537448,
+      "itens": []
+    },
+    {
+      "id": 2,
+      "mesaNumero": 2,
+      "pessoas": 2,
+      "status": "aberta",
+      "abertaEm": 1795320589658,
+      "itens": []
+    }
+  ],
+  "proximoIdComanda": 3
+}

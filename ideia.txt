@@ -1,0 +1,80 @@
+Tá na Mesa - Ideias
+
+- responsividade: PC, celular e tablet -> felxbox, cssgrid, media queries
+
+/* Desktop */
+.container-mesas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .container-mesas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Celular */
+@media (max-width: 480px) {
+    .container-mesas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+- flexibilidade: PWA, permite "instalar" o website -> Capacitor (outra alternativa), transformar o site em app nativo de android e IOS
+- front, back, banco de dados -> PostgreDB, spring boot, Websocket, para atualizaçao em tempo real entre garçons, balconista e cozinha
+- temporizador com atualizaçao a cada minuto pra ter controle de quanto tempo os clientes estao esperando pelo pedido
+
+- em dispositivos mobile, retirar o zoom da pagina:
+<meta name="viewport"
+      content="width=device-witdh, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+- possivel cadastro para garçons, balconista e cozinha, separados
+- escalabidade: muitos restaurantes usando
+- AWS, Google Cloud, Azure, Render ou VPS
+
+- Registro individual para cad empresa, login para balconista e cozinha. talvez uma tela difernte pra cada
+
+- JS -> alterar textos da tela, de acordo com o que foi registrado
+- Java + spring boot -> registra e recupera pedidos, pra se caso o usuario fechar o app, nao perder nenhuma comanda
+
+- telas: 
+antes, tela de login, onde consulta o banco de dados pra acessar, cada funçao tem um login
+Principal onde o usuario coloca as mesas disponiveis e aparece automaticamente na tela, podendo altera o numero de mesas
+tela de pedidos e produtos
+tela para fechar a comanda -> deve ter quantidade de produtos consumidos, quais produtos, preços, opçao de dividir a conta
+tela de dashboard -> possivel, pensar melhor depois
+
+- talvez, todo fim de mês, gerar um relatorio de quanto vendeu, porem mais complicado, visto que n poderia ser simples, teria que calcular além das vendas, possiveis desperdicios e tudo mais
+
+- desenvolver o layout:
++------------+-------------------+--------------------+
+|  Livre     |	 Cinza azulado   |   	#64748B     |
+|  À espera	 |   Amarelo         |    	#E5A000     |
+|  Ocupada   |	 Verde	         |      #224B38 357a59    |  - cor Principal 
+|  Pendente	 |   Vermelho        |      #C0392B     |
+|  Principal | 	 Laranja         |  	#F57C00     |  - laranja secundario
+|  Fundo	 |   Creme           |  	#FFF8E7     |  - creme de fundo
+|  Texto	 |   Preto           |  	#1A1A1A     |
++------------+-------------------+--------------------+
+
+:root {
+    /* Identidade visual */
+    --primary: #F57C00;
+    --secondary: #285943;
+    --background: #FFF8E7;
+    --text: #1A1A1A;
+
+    /* Estados das mesas */
+    --status-free: #64748B;
+    --status-waiting: #E5A000;
+    --status-occupied: #285943;
+    --status-pending: #C0392B;
+}
+
+- começar desenvolvendo as telas, html e css, js seria quando fosse desenvolver o backend, pra ir acomapanhando
+- aprender a usar o notion para controlar o que fazer
+

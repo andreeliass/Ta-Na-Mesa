@@ -1,0 +1,42 @@
+:root {
+    /* Identidade visual */
+    --laranja: #F57C00;
+    --verde: #285943;
+    --creme: #FFF8E7;
+    --texto: #1A1A1A;
+
+    /* Estados das mesas */
+    --status-livre: #64748B;
+    --status-espera: #E5A000;
+    --status-ocupada: #285943;
+    --status-pendente: #C0392B;
+    --status-consumo: #2F6DB5;
+}
+@font-face {
+    font-family: 'fonteTexto';
+    src: url('../assets/fonts/Geom-Light.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'fonteTextobold';
+    src: url('../assets/fonts/Geom-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'fonteTitulo';
+    src: url('../assets/fonts/MomoTrust.ttf') format('truetype');
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background-color: #FFF8E7;
+    margin-right: 0px;
+}
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+.tela { display: none; }
+.tela.ativa { display: block; }

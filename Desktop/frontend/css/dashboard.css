@@ -1,0 +1,273 @@
+
+
+
+
+/* ===== TELA: DASHBOARD ===== */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(4, 3fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+.conteudo{
+    width: 100%;
+    margin-right: 40px;
+}
+.painel-lateral {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    margin-top: -50px;
+    min-width: 0;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.resumo-geral {
+    flex: 0 0 auto;
+    min-height: 0;
+}
+.corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    align-items: start;
+    gap: 25px;
+}
+.cabecalhodashboard{
+    margin-top: 50px;
+    margin-bottom: 10px;
+}
+/* card das mesas*/
+.card{
+    padding: 12px 8px;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+    border-radius: 12px;
+    color: var(--creme);
+    font-family: fonteTexto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.card img{
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0; 
+}
+.textoStatus {
+    font-size: 70px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+.numero{
+    margin-bottom: 2px;
+    font-size: 38px;
+    font-weight: 900;
+}
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 0;
+}
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'fonteTextobold';
+    font-size: 40px;
+}
+.titulo-secao img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+.card-livre { background-color: var(--status-livre); }
+.card-ocupada { background-color: var(--status-ocupada); }
+.card-espera { background-color: var(--status-espera); }
+.card-pendente { background-color: var(--status-pendente); }
+.card-consumo { background-color: var(--status-consumo); grid-column: 1 / -1; }
+
+.config-mesas{
+    margin-bottom: 20px;
+    font-family: 'fonteTexto';
+    font-size: 20px;
+
+}
+
+.grade-mesas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-right: 20px;
+}
+#titulo{
+    font-family: 'fonteTextobold';
+    font-size: 55px;
+}
+#subtitulo{
+    font-family: 'fonteTexto';
+    font-size: 25px;
+}
+#qtdMesas {
+    margin-top: 20px;
+    margin-left: 20px;
+    width: 100px;
+    padding: 12px 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    color: var(--texto);
+    font-family: inherit;   /* usa a fonte do site, em vez da padrão do navegador */
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+#qtdMesas:focus {
+    outline: none;
+    border-color: var(--laranja);
+}
+#aplicarMesas {
+    padding: 12px 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--laranja);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+#aplicarMesas:hover {
+    filter: brightness(1.1);   /* clareia um pouco ao passar o mouse */
+}
+
+#aplicarMesas:active {
+    transform: scale(0.97);    /* "afunda" um pouco ao clicar */
+}
+#qtdMesas::-webkit-inner-spin-button,
+#qtdMesas::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#qtdMesas {
+    -moz-appearance: textfield;   /* mesma coisa no Firefox */
+}
+
+#verComanda{
+    color: var(--creme);
+}
+#aplicarMesas{
+    color: var(--creme);
+}
+/* ===== parte das mesas o grid ===== */
+
+.mesa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 190px;
+    padding: 16px 10px;
+    border-radius: 14px;
+    color: var(--creme);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-family: 'fonteTexto';
+}
+
+.mesa b {
+    font-size: 20px;
+}
+
+.statusmesa {
+    font-size: 20px;
+    font-weight: 800;
+
+}
+.mesa:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+.resumo-mesa {
+    margin-top: 12px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-family: 'fonteTexto';
+    color: var(--texto);
+}
+.resumo-mesa h3 {
+    margin-bottom: 12px;
+    font-family: 'fonteTextobold';
+    font-size: 22px;
+}
+.mesa-detalhe-titulo {
+    margin-bottom: 12px;
+    font-family: 'fonteTextobold';
+    font-size: 20px;
+}
+.dados-mesa {
+    display: grid;
+    gap: 10px;
+}
+.dados-mesa > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 7px;
+}
+.dados-mesa dt {
+    font-weight: 700;
+    font-size: 20px;
+}
+.dados-mesa dd {
+    text-align: right;
+    font-size: 20px;
+}
+.botao-comanda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--laranja);
+    color: var(--texto);
+    font: 700 15px 'fonteTexto';
+    cursor: pointer;
+}
+.botao-comanda img {
+    width: 25px;
+    height: 25px;
+}
+
+@media (max-width: 900px) {
+    .corpo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .painel-lateral {
+        position: static;
+    }
+}
+
+
+.mesa-livre    { background-color: var(--status-livre); }
+.mesa-ocupada  { background-color: var(--status-ocupada); }
+.mesa-espera   { background-color: var(--status-espera); color: var(--texto); }
+.mesa-pendente { background-color: var(--status-pendente); }
+.mesa-consumo  { background-color: var(--status-consumo); }

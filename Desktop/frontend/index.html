@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-witdh, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tá na Mesa!</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+    <div class="telaPrincipal">
+        <div class="layout">
+<!-- siber bar lateral -->   
+        <div class="sidebar">
+        <img src="assets/logo/ChatGPT Image 3 de out. de 2026, 02_11_55.png" alt="logo" id="logo">
+        
+        <nav class="menu">
+
+            <div class="indicador"></div>
+
+            <p data-tela="tela-dashboard" class="ativo">
+            <img src="assets/icons/homedash.svg">
+            Dashboard</p>
+
+            <p data-tela="tela-comandas">
+            <img src="assets/icons/comanda.svg">
+            Comandas</p>
+
+            <p data-tela="tela-produtos">
+            <img src="assets/icons/produtos.svg">
+            Produtos</p>
+
+            <p data-tela="tela-funcionarios">
+            <img src="assets/icons/funcionarios.svg">
+            Funcionários</p>
+
+            <p data-tela="tela-mesas">
+            <img src="assets/icons/config.svg">
+            Configurações</p>
+        </nav>
+        </div>
+
+<!-- daqui pra baixo é a TELA  de dashboard das mesas -->   
+
+        <div class="conteudo">
+        <section class="tela ativa" id="tela-dashboard">
+        <div class="cabecalhodashboard">
+            <p id="titulo">
+                Nome do estabelecimento
+            </p>
+            <p id="subtitulo">
+                Veja a visão geral das suas mesas.
+            </p>
+        </div>
+
+    <div class="corpo">
+    <section class="mesas"> 
+
+    <h2 class="titulo-secao">
+    <img src="assets/icons/menu.svg" alt="">
+        Mesas
+        <div class="config-mesas">
+        <input type="number" id="qtdMesas" min="1" max="100" value="1">
+        <button id="aplicarMesas">Aplicar</button>
+
+    </div>
+    </h2>
+    <div class="grade-mesas">
+        
+    </div>
+
+
+    </section>
+        <aside class="painel-lateral">
+
+        <div class="resumo-geral">
+            <section class="resumo">
+
+        <div class="card card-livre">
+        <img src="assets/icons/mesalivre.svg">
+        
+        <div class="textoStatus">
+        <span class="numero" id="numeroLivres">X</span>
+        <span class="statusmesa">Mesas livres</span>
+        </div>
+        </div>
+
+        <div class="card card-ocupada">
+        <img src="assets/icons/mesaocupada.svg">
+        
+        <div class="textoStatus">
+        <span class="numero" id="numeroOcupadas">X</span>
+        <span class="statusmesa">Mesas ocupadas</span>
+        </div>
+        </div>
+
+        <div class="card card-espera">
+        <img src="assets/icons/mesaespera.svg">
+        
+        <div class="textoStatus">
+        <span class="numero" id="numeroEspera">X</span>
+        <span class="statusmesa">À espera</span>
+        </div>
+        </div>
+
+        <div class="card card-pendente">
+        <img src="assets/icons/mesapendente.svg">
+        
+        <div class="textoStatus">
+        <span class="numero" id="numeroPendente">X</span>
+        <span class="statusmesa">Pendentes</span>
+        </div>
+        </div>
+
+        <div class="card card-consumo">
+        <img src="assets/icons/consumo.svg" alt="">
+        <div class="textoStatus">
+        <span class="numero" id="numeroConsumo">X</span>
+        <span class="statusmesa">Sem pedido</span>
+        </div>
+        </div>
+    </section>
+        </div>
+
+        <div class="resumo-mesa">
+            <h3>Detalhes da mesa</h3>
+            <p class="mesa-detalhe-titulo" id="detalheNumero">Selecione uma mesa</p>
+            <dl class="dados-mesa">
+                <div><dt>Status da mesa</dt><dd id="detalheStatus">—</dd></div>
+                <div><dt>Tempo de consumo</dt><dd id="detalheTempo">—</dd></div>
+                <div><dt>Pessoas na mesa</dt><dd id="detalhePessoas">—</dd></div>
+                <div><dt>Total parcial</dt><dd id="detalheTotal">—</dd></div>
+            </dl>
+            <button class="botao-comanda" id="verComanda" type="button">
+                <img src="assets/icons/comanda.svg" alt="">
+                Ver comanda
+            </button>
+        </div>
+
+    </aside>
+    </div>
+        </div>
+    
+<!-- tela de comandas --> 
+
+
+<section class="tela" id="tela-comandas">
+
+    <header class="cabecalho-tela">
+        <h1>Comandas</h1>
+        <p>Uma linha explicando a tela.</p>
+    </header>
+
+    <!-- 2. o conteúdo próprio da tela -->
+
+</section>
+
+        </div> <!-- div do site todo, colocar as coisas em cima disso --> 
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+<!--  --> 

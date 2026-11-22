@@ -1,0 +1,349 @@
+/* ===== VARIÁVEIS ===== */
+:root {
+    --laranja: #F57C00;
+    --verde: #285943;
+    --creme: #FFF8E7;
+    --texto: #1A1A1A;
+    --borda: #E3D9BF;
+
+    --status-livre: #64748B;
+    --status-espera: #E5A000;
+    --status-ocupada: #285943;
+    --status-pendente: #C0392B;
+    --status-consumo: #2F6DB5;
+}
+
+/* Se quiser a sua fonte, descomente e ajuste o caminho:
+@font-face {
+    font-family: 'fonteTexto';
+    src: url('../assets/fonts/Montserrat.ttf') format('truetype');
+}
+*/
+
+/* ===== BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    font-family: 'fonteTexto', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--creme);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.35;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+
+button:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+
+.tela { display: none; min-height: 100vh; }
+.tela.ativa { display: block; }
+
+/* ===== TOPO ===== */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: var(--verde);
+    color: var(--creme);
+}
+
+.topo-titulo { flex: 1; min-width: 0; }
+.topo h1 { font-size: 22px; font-weight: 800; }
+.topo p { font-size: 14px; opacity: 0.9; margin-top: 2px; }
+
+.voltar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: rgba(255, 248, 231, 0.16);
+    color: var(--creme);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.tempo { text-align: right; }
+.tempo small { display: block; font-size: 12px; opacity: 0.85; }
+.tempo b { font-size: 18px; font-variant-numeric: tabular-nums; }
+
+/* ===== TELA 1: MESAS ===== */
+.contadores {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 16px 4px;
+}
+
+.contador {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #fff;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+}
+
+.mesa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 132px;
+    padding: 14px 10px;
+    border-radius: 14px;
+    color: #fff;
+    text-align: center;
+}
+
+.mesa b { font-size: 20px; }
+.titulo-status { font-size: 17px; font-weight: 800; }
+.total-mesa { font-size: 14px; font-weight: 800; min-height: 18px; }
+
+.selo {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.22);
+}
+
+.mesa-livre    { background-color: var(--status-livre); }
+.mesa-ocupada  { background-color: var(--status-ocupada); }
+.mesa-consumo  { background-color: var(--status-consumo); }
+.mesa-pendente { background-color: var(--status-pendente); }
+.mesa-espera   { background-color: var(--status-espera); color: var(--texto); }
+.mesa-espera .selo { background-color: rgba(0, 0, 0, 0.14); }
+
+.contador.mesa-espera { color: var(--texto); }
+
+/* ===== TELA 2: COMANDA ===== */
+.info-comanda { padding: 14px 16px 0; font-weight: 600; }
+
+.lista-itens { padding: 8px 16px 260px; }
+
+.item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "texto subtotal" "qtd qtd";
+    gap: 8px 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.item-texto { grid-area: texto; }
+.item-texto b { display: block; font-size: 17px; }
+.item-texto span { font-size: 14px; color: #4b5563; }
+.item-subtotal { grid-area: subtotal; font-size: 17px; }
+
+.item-qtd {
+    grid-area: qtd;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.item-qtd b { min-width: 28px; text-align: center; font-size: 18px; }
+
+.stp {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--verde);
+    background-color: #fff;
+    color: var(--verde);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.stp:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.vazio { padding: 32px 8px; text-align: center; color: #4b5563; }
+
+.rodape {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    background-color: #fff;
+    border-top: 2px solid var(--borda);
+}
+
+.tela:not(.ativa) .rodape { display: none; }
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+}
+
+.aviso {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #FBE9E7;
+    color: #7A1F14;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ===== BOTÕES ===== */
+.btn {
+    min-height: 52px;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.btn[hidden], .aviso[hidden] { display: none; }
+
+.btn-principal { background-color: var(--verde); color: #fff; }
+.btn-azul      { background-color: var(--status-consumo); color: #fff; }
+.btn-laranja   { background-color: var(--laranja); color: var(--texto); }
+.btn-contorno  { border: 2px solid var(--verde); background-color: #fff; color: var(--verde); }
+
+/* ===== TELA 3: CARDÁPIO ===== */
+.filtros {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 16px;
+}
+
+.chip {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 2px solid var(--verde);
+    background-color: #fff;
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.chip.ativo { background-color: var(--verde); color: #fff; }
+
+.lista-produtos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 16px 24px;
+}
+
+.produto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--borda);
+    background-color: #fff;
+    text-align: left;
+}
+
+.produto-texto b { display: block; font-size: 17px; }
+.produto-texto span { font-size: 15px; color: #4b5563; }
+
+.produto-mais {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: var(--laranja);
+    color: var(--texto);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.produto:active { background-color: var(--creme); }
+
+/* ===== JANELA E AVISO ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    background-color: rgba(26, 26, 26, 0.55);
+}
+
+.modal[hidden] { display: none; }
+
+.modal-caixa {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 16px;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    border-radius: 20px 20px 0 0;
+    background-color: var(--creme);
+}
+
+.modal-caixa h2 { font-size: 22px; }
+
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 8px 0;
+}
+
+.stepper b { min-width: 48px; text-align: center; font-size: 36px; }
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 30;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    background-color: var(--texto);
+    color: #fff;
+    font-weight: 600;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 700px) {
+    .grade { grid-template-columns: repeat(3, 1fr); }
+    .lista-itens { max-width: 640px; margin: 0 auto; }
+    .rodape { max-width: 640px; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast { transition: none; }
+}

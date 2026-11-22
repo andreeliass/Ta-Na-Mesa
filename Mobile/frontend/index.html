@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#285943">
+    <title>Tá na Mesa! – Garçom</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TELA 1: MESAS -->
+    <section class="tela ativa" id="tela-mesas">
+        <header class="topo">
+            <div class="topo-titulo">
+                <h1>Mesas</h1>
+                <p>Toque em uma mesa para atender.</p>
+            </div>
+        </header>
+        <div class="contadores" id="contadores"></div>
+        <div class="grade" id="gradeMesas"></div>
+    </section>
+
+    <!-- TELA 2: COMANDA -->
+    <section class="tela" id="tela-comanda">
+        <header class="topo">
+            <button class="voltar" id="voltarMesas" aria-label="Voltar para as mesas">‹</button>
+            <div class="topo-titulo">
+                <h1 id="tituloComanda">Mesa</h1>
+                <p><span class="selo" id="seloComanda"></span></p>
+            </div>
+            <div class="tempo">
+                <small>Tempo</small>
+                <b id="tempoComanda">00:00:00</b>
+            </div>
+        </header>
+
+        <div class="info-comanda" id="infoComanda"></div>
+
+        <div class="lista-itens" id="listaItens"></div>
+
+        <footer class="rodape">
+            <div class="total">
+                <span>Total</span>
+                <b id="totalComanda">R$ 0,00</b>
+            </div>
+            <p class="aviso" id="avisoConta" hidden>Conta pedida. Aguardando pagamento.</p>
+            <button class="btn btn-principal" id="btnAdicionar">Adicionar item</button>
+            <button class="btn btn-azul" id="btnEntregue" hidden>Itens entregues</button>
+            <button class="btn btn-contorno" id="btnConta" hidden>Pedir conta</button>
+            <button class="btn btn-laranja" id="btnPagar" hidden>Registrar pagamento</button>
+        </footer>
+    </section>
+
+    <!-- TELA 3: CARDÁPIO -->
+    <section class="tela" id="tela-cardapio">
+        <header class="topo">
+            <button class="voltar" id="voltarComanda" aria-label="Voltar para a comanda">‹</button>
+            <div class="topo-titulo">
+                <h1>Cardápio</h1>
+                <p id="subCardapio"></p>
+            </div>
+        </header>
+        <div class="filtros" id="filtros"></div>
+        <div class="lista-produtos" id="listaProdutos"></div>
+    </section>
+
+    <!-- JANELA: NÚMERO DE PESSOAS -->
+    <div class="modal" id="modalPessoas" hidden>
+        <div class="modal-caixa" role="dialog" aria-labelledby="modalTitulo">
+            <h2 id="modalTitulo">Abrir comanda</h2>
+            <p>Quantas pessoas na mesa?</p>
+            <div class="stepper">
+                <button class="stp" id="menosPessoas" aria-label="Diminuir">−</button>
+                <b id="qtdPessoas">2</b>
+                <button class="stp" id="maisPessoas" aria-label="Aumentar">+</button>
+            </div>
+            <button class="btn btn-principal" id="confirmarAbrir">Abrir comanda</button>
+            <button class="btn btn-contorno" id="cancelarAbrir">Cancelar</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/dados.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
