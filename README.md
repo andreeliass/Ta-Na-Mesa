@@ -1,2 +1,2 @@
-# T-Na-Mesa
-Sistema para gerenciamento de comandas em resaturantes, bares e etc
+# Tá-Na-Mesa
+Sistema para gerenciamento de comandas em restaurantes, bares e etc
